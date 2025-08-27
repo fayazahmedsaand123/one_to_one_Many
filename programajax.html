@@ -1,0 +1,118 @@
+<html>
+    <head>
+    <title>Institute</title>
+    <style>
+        input {
+            text-align: center;
+        }
+    </style>
+    </head>
+    <body>
+    <center>
+        <a href="instituteajax.html">Institute</a> || <a href="programajax.html">Program</a> || <a href="batchajax.html">Batch</a> || <a href="partajax.html">Part</a>
+    </center>
+
+    <script src="livesupportlibrary.js"></script>
+    <script>
+        $(document).ready(function(){
+        //    alert("document");
+            load();
+
+            $("#instituteselect").live('change',function(){
+                var instituteid = $("#instituteselect").val();
+                
+                myProgram(instituteid);
+            });
+
+            $('#updatebtn').live('click',function() {
+                var stid = $(this).attr("fas");
+                var programid = $("#programid"+stid).val();
+                var programname = $("#programname"+stid).val();
+                var programdscript = $("#programdscript"+stid).val();
+
+            /*    alert("<br>ProgramID: " + programid);
+                alert("<br>ProgramName: " + programname);
+                alert("<br>ProgramdScript: " + programdscript);   */ 
+
+                $.ajax({
+                    url:'program.php',
+                    type:'get',
+                    data:'update=update&programid='+programid+'&programname='+programname+'&programdscript='+programdscript,
+                    success: function(data) {
+                        alert("Updated Successfully");
+                        load();
+                        $("#message").html(data);
+                    }
+                });
+            });
+
+            $("#deletebtn").live("click",function(){
+                var stid = $(this).attr("fas");
+                var programid = $("#programid"+stid).val();
+
+                alert("ProgramID: " + programid);
+
+                $.ajax({
+                    url:'program.php',
+                    type:'get',
+                    data:'delete=delete&programid='+programid,
+                    success:function(data) {
+                        alert("Deleted Successfully");
+                        load();
+                        $("#message").html(data);
+                    }
+                });
+            });
+
+            $('#addbtn').live('click', function() {
+                var instituteid = $("#instituteselect").val();
+                var programname = $("#programname").val();
+                var programdscript = $("#programdscript").val();
+
+            /*    alert("<br>InstituteID: " + instituteid);
+                alert("<br>ProgramName: " + programname);
+                alert("<br>ProgramdScript: " + programdscript);  */
+
+                $.ajax({
+                    url:'program.php',
+                    type:'get',
+                    data:'add=add&instituteid='+instituteid+'&programname='+programname+'&programdscript='+programdscript,
+                    success: function(data) {
+                        alert("Added Successfully");
+                        load();
+                        $("#message").html(data);
+                    }
+                });
+            });
+        });
+
+        function load() {
+            $.ajax({
+                url:'program.php',
+                type:'get',
+                data:'load=load',
+                success: function(data) {
+            //    alert("done");
+                    $("#instituteview").html(data);
+                }
+            });
+        }
+
+        function myProgram(instituteid) {
+                $.ajax({
+                    url:'program.php',
+                    type:'get',
+                    data:'instituteid=instituteid&instituteid='+instituteid,
+                    success: function (data) {
+                        $("#programview").html(data);
+                    }
+                });
+            } 
+
+    </script>
+
+    <p id="instituteview"></p>
+    <p id="programview"></p>
+    <p id="message"></p>
+</body>
+</html>

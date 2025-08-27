@@ -1,0 +1,134 @@
+<html>
+    <head>
+    <title>Institute</title>
+    <style>
+        input {
+            text-align: center;
+        }
+    </style>
+    </head>
+    <body>
+    <center>
+        <a href="instituteajax.html">Institute</a> || <a href="programajax.html">Program</a> || <a href="batchajax.html">Batch</a> || <a href="partajax.html">Part</a>
+    </center>
+
+    <script src="livesupportlibrary.js"></script>
+    <script>
+        $(document).ready(function(){
+            load();
+
+            $('#instituteselect').live('change',function(){
+                var instituteid = $("#instituteselect").val();
+                $.ajax({
+                    url:'batch.php',
+                    type:'get',
+                    data:'&instituteid='+instituteid,
+                    success: function(data){
+                        $("#programview").html(data);
+                        
+                    }
+                });
+            });
+
+            $('#programselect').live('change',function(){
+                var programid = $("#programselect").val();
+                $.ajax({
+                    url:'batch.php',
+                    type:'get',
+                    data:'programid='+programid,
+                    success: function(data) {
+                    //    alert("done");
+                        $("#batchview").html(data);
+                    }
+                });
+            });
+
+            $("#updatebtn").live("click",function(){
+                var stid = $(this).attr("fas");
+                var batchid = $("#batchid"+stid).val();
+                var batchname = $("#batchname"+stid).val();
+                var batchshift = $("#batchshift"+stid).val();
+
+                $.ajax({
+                    url:'batch.php',
+                    type:'get',
+                    data:'update=update&batchid='+batchid+'&batchname='+batchname+'&batchshift='+batchshift,
+                    success: function(data) {
+                        alert("Updated Successfully");
+                        load();
+                        $("#message").html(data);
+                    }
+                });
+            });
+
+            $("#deletebtn").live("click",function(){
+                var stid = $(this).attr("fas");
+                var batchid = $("#batchid"+stid).val();
+
+                alert("BatchID: " + batchid);
+
+                $.ajax({
+                    url:'batch.php',
+                    type:'get',
+                    data:'delete=delete&batchid='+batchid,
+                    success:function(data) {
+                        alert("Deleted Successfully");
+                        load();
+                        $("#message").html(data);
+                    }
+                });
+            });
+
+            $("#addbtn").live("click",function(){
+                var programid = $("#programselect").val();
+                var batchname = $("#batchname").val();
+                var batchshift = $("#batchshift").val();
+
+            /*    alert("<br>ProgramId: " + programid);
+                alert("<br>BatchName: " + batchname);
+                alert("<br>BatchShift: " + batchshift);  */
+
+                $.ajax({
+                    url:'batch.php',
+                    type:'get',
+                    data:'add=add&programid='+programid+'&batchname='+batchname+'&batchshift='+batchshift,
+                    success:function(data) {
+                        alert("Added Successfully");
+                        load();
+                        $("#message").html(data);
+                    }
+                })
+            });
+        });
+
+        function load() {
+            $.ajax({
+                url:'batch.php',
+                type:'get',
+                data:'load=load',
+                success: function(data) {
+            //    alert("done");
+                    $("#instituteview").html(data);
+                }
+            });
+        }
+
+     /*   function myProgram($instituteid) {
+                $.ajax({
+                    url:'program.php',
+                    type:'get',
+                    data:'instituteid='+instituteid,
+                    success: function (data) {
+                        $("#programview").html(data);
+                    }
+                });
+            } */
+
+    </script>
+
+    <p id="instituteview"></p>
+    <p id="programview"></p>
+    <p id="batchview"></p>
+    <p id="message"></p>
+</body>
+</html>

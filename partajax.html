@@ -1,0 +1,142 @@
+<html>
+    <head>
+    <title>Part</title>
+    <style>
+    
+    </style>
+</head>
+<body>
+
+    <center>
+        <a href="instituteajax.html">Institute</a> || <a href="programajax.html">Program</a> || <a href="batchajax.html">Batch</a> || <a href="partajax.html">Part</a>
+    </center>
+
+    <script src="livesupportlibrary.js"></script>
+    <script>
+        $(document).ready(function(){
+        //    alert("document");
+            load();
+
+            $("#instituteselect").live("change",function(){
+                var instituteid = $("#instituteselect").val();
+
+                $.ajax({
+                    url:'part.php',
+                    type:'get',
+                    data:'instituteid=instituteid&instituteid='+instituteid,
+                    success:function(data) {
+                    //    alert("Institute");
+                        $("#institute").html(data);
+                    }
+                });
+            });
+
+            $("#programselect").live("change",function(){
+                var programid = $("#programselect").val();
+
+                $.ajax({
+                    url:'part.php',
+                    type:'get',
+                    data:'programid=programid&programid='+programid,
+                    success:function(data) {
+                    //    alert("Program");
+                        $("#programid").html(data);
+                    }
+                });
+            });
+
+            $("#batchselect").live("change",function(){
+                var batchid = $("#batchselect").val();
+
+               $.ajax({
+                url:'part.php',
+                type:'get',
+                data:'batchid=batchid&batchid='+batchid,
+                success:function(data) {
+                //    alert("Batch");
+                    $("#batch").html(data);
+                }
+            });
+        });
+
+        $("#updatebtn").live("click",function(){
+            var stid = $(this).attr("fas");
+            var partid = $("#partid"+stid).val();
+            var partname = $("#partname"+stid).val();
+            var partyear = $("#partyear"+stid).val();
+            var partscript = $("#partscript"+stid).val();
+
+            $.ajax({
+                url:'part.php',
+                type:'get',
+                data:'update=update&partid='+partid+'&partname='+partname+'&partyear='+partyear+'&partscript='+partscript,
+                success:function(data) {
+                    alert("Updated Successfully");
+                    load();
+                    $("#part").html(data);
+                }
+            });
+        });
+
+        $("#deletebtn").live("click",function(){
+            var stid = $(this).attr("fas");
+            var partid = $("#partid"+stid).val();
+
+            alert("Part ID: " + partid);
+
+            $.ajax({
+                url:'part.php',
+                type:'get',
+                data:'delete=delete&partid='+partid,
+                success:function(data) {
+                    alert("Deleted Successfully");
+                    load();
+                    $("#part").html(data);
+                }
+            });
+        });
+
+        $("#addbtn").live("click",function(){
+            var batchid = $("#batchselect").val();
+            var partname = $("#partname").val();
+            var partyear = $("#partyear").val();
+            var partscript = $("#partscript").val();
+
+        /*    alert("<br>Batch ID: " + batchid);
+            alert("<br>Part Name" + partname);
+            alert("<br>Part Year" + partyear);
+            alert("<br>Part Script" + partscript);  */
+
+            $.ajax({
+                url:'part.php',
+                type:'get',
+                data:'add=add&batchid='+batchid+'&partname='+partname+'&partyear='+partyear+'&partscript='+partscript,
+                success:function(data) {
+                    alert("Added Successfully");
+                    load();
+                    $("#part").html(data);
+                }
+            });
+        });
+    });
+
+        function load() {
+            $.ajax({
+                url:'part.php',
+                type:'get',
+                data:'load=load',
+                success: function(data) {
+            //    alert("Load");
+                $("#part").html(data);
+                }
+            });
+        }   
+
+    </script>
+
+<p id="part"></p>
+<p id="institute"></p>
+<p id="programid"></p>
+<p id="batch"></p>
+</body>
+</html>

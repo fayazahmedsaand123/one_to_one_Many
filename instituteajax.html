@@ -1,0 +1,93 @@
+<html>
+    <title>Institute</title>
+    <style>
+        input {
+            text-align: center;
+        }
+    </style>
+    <center>
+        <a href="instituteajax.html">Institute</a> || <a href="programajax.html">Program</a> || <a href="batchajax.html">Batch</a> || <a href="partajax.html">Part</a>
+    </center>
+
+<body>
+
+    <script src="livesupportlibrary.js"></script>
+    <script>
+        $(document).ready(function(){
+            load();
+
+            $('#updatebtn').live('click',function(){
+                var stid = $(this).attr("fas");
+                var instituteid = $("#instituteid"+stid).val();
+                var institutename = $("#institutename"+stid).val();
+                var institutedscript = $("#institutedscript"+stid).val();
+
+                $.ajax({
+                    url:'institute.php',
+                    type:'get',
+                    data:'update=update&instituteid='+instituteid+'&institutename='+institutename+'&institutedscript='+institutedscript,
+                    success: function(data){
+                        alert("Updated Successfully");
+                    //    $("#instituteview").html(data);
+                        load();
+                        $("#message").html(data);
+                    }
+                });
+            });
+
+            $("#deletebtn").live("click",function(){
+                var stid = $(this).attr("fas");
+                var instituteid = $("#instituteid"+stid).val();
+
+                alert("<br>InstituteID: " + instituteid);
+
+                $.ajax({
+                    url:'institute.php',
+                    type:'get',
+                    data:'delete=delete&instituteid='+instituteid,
+                    success:function(data) {
+                        alert("Deleted Successfully");
+                        load();
+                        $("#message").html(data);
+                    }
+                });
+            });
+
+            $('#addbtn').live('click',function(){
+                var institutename = $("#institutename").val();
+                var institutedscript = $("#institutedscript").val();
+
+            /*    alert("<br>Instiute Name: " + institutename);
+                alert("<br>Institute Script: " + institutedscript);  */
+
+                $.ajax({
+                    url:'institute.php',
+                    type:'get',
+                    data:'add=add&institutename='+institutename+'&institutedscript='+institutedscript,
+                    success: function(data) {
+                        alert("Added Successfully");
+                        load();
+                        $("#message").html(data);
+                    }
+                });
+            });
+        });
+
+        function load() {
+            $.ajax({
+                url:'institute.php',
+                type:'get',
+                data:'load=load',
+                success: function(data) {
+            //    alert("done");
+                    $("#instituteview").html(data);
+                }
+            });
+        }
+
+    </script>
+
+    <p id="instituteview"></p>
+    <p id="message"></p>
+</body>
+</html>
